@@ -1,0 +1,50 @@
+{
+  "title": "EvaluationResult",
+  "type": "object",
+  "required": [
+    "job_id",
+    "evaluation_status",
+    "questions",
+    "summary"
+  ],
+  "properties": {
+    "job_id": {
+      "type": "string"
+    },
+    "exam_id": {
+      "type": "string"
+    },
+    "student_id": {
+      "type": "string"
+    },
+    "evaluation_status": {
+      "type": "string"
+    },
+    "questions": {
+      "type": "array"
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total_marks",
+        "marks_obtained",
+        "percentage",
+        "needs_review_questions"
+      ],
+      "properties": {
+        "total_marks": {
+          "type": "number"
+        },
+        "marks_obtained": {
+          "type": "number"
+        },
+        "percentage": {
+          "type": "number"
+        },
+        "needs_review_questions": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

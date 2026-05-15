@@ -1,0 +1,21 @@
+{
+  "job_id": "JOB_001",
+  "student": {
+    "student_id": "STU_001",
+    "name": "Sample Student",
+    "class": 5
+  },
+  "exam": {
+    "exam_id": "EXAM_001",
+    "subject": "Science",
+    "total_marks": 5
+  },
+  "score": {
+    "marks_obtained": 4,
+    "percentage": 80
+  },
+  "questions": [],
+  "weak_topics": [
+    "Photosynthesis"
+  ]
+}

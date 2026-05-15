@@ -1,0 +1,12 @@
+[
+  "fill_blank",
+  "one_word",
+  "true_false",
+  "mcq",
+  "match_following",
+  "short_answer",
+  "long_answer",
+  "diagram",
+  "table",
+  "unknown"
+]

@@ -1,0 +1,24 @@
+{
+  "job_id": "JOB_002",
+  "exam_id": "EXAM_001",
+  "student_id": "STU_002",
+  "class": 5,
+  "subject": "Science",
+  "language": "English",
+  "questions": [
+    {
+      "question_no": "1",
+      "question_text": "What is photosynthesis?",
+      "student_answer": "Plants make food.",
+      "question_type": "short_answer",
+      "max_marks": null,
+      "marks_text_detected": null,
+      "marks_confidence": null,
+      "ocr_confidence": 0.86,
+      "mapping_confidence": 0.91,
+      "page_no": 1,
+      "needs_review": true,
+      "review_reason": "Max marks missing or unclear"
+    }
+  ]
+}

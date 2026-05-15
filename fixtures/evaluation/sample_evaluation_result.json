@@ -1,0 +1,59 @@
+{
+  "job_id": "JOB_001",
+  "exam_id": "EXAM_001",
+  "student_id": "STU_001",
+  "evaluation_status": "completed",
+  "questions": [
+    {
+      "question_no": "1",
+      "question_type": "fill_blank",
+      "max_marks": 1,
+      "awarded_marks": 1,
+      "correctness": "correct",
+      "ai_comment": "Correct answer.",
+      "improvement_area": "",
+      "weak_topic": null,
+      "overall_confidence": 0.9,
+      "needs_review": false
+    },
+    {
+      "question_no": "2",
+      "question_type": "short_answer",
+      "max_marks": 3,
+      "awarded_marks": 2,
+      "correctness": "partially_correct",
+      "matched_key_points": [
+        "Plants make food",
+        "Sunlight"
+      ],
+      "missing_key_points": [
+        "Carbon dioxide",
+        "Water",
+        "Chlorophyll"
+      ],
+      "ai_comment": "The answer is partially correct. It mentions sunlight but misses carbon dioxide, water and chlorophyll.",
+      "improvement_area": "Include all key inputs of photosynthesis.",
+      "weak_topic": "Photosynthesis",
+      "overall_confidence": 0.87,
+      "needs_review": false
+    },
+    {
+      "question_no": "3",
+      "question_type": "true_false",
+      "max_marks": 1,
+      "awarded_marks": 1,
+      "correctness": "correct",
+      "ai_comment": "Correct answer.",
+      "improvement_area": "",
+      "weak_topic": null,
+      "overall_confidence": 0.91,
+      "needs_review": false
+    }
+  ],
+  "summary": {
+    "total_marks": 5,
+    "marks_obtained": 4,
+    "percentage": 80,
+    "needs_review_questions": 0
+  }
+}

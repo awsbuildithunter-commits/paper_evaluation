@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExtractedQuestions",
+  "type": "object",
+  "required": [
+    "job_id",
+    "exam_id",
+    "student_id",
+    "class",
+    "subject",
+    "questions"
+  ],
+  "properties": {
+    "job_id": {
+      "type": "string"
+    },
+    "exam_id": {
+      "type": "string"
+    },
+    "student_id": {
+      "type": "string"
+    },
+    "class": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "subject": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "question_no",
+          "question_text",
+          "student_answer",
+          "question_type"
+        ],
+        "properties": {
+          "question_no": {
+            "type": "string"
+          },
+          "question_text": {
+            "type": "string"
+          },
+          "student_answer": {
+            "type": "string"
+          },
+          "question_type": {
+            "type": "string"
+          },
+          "max_marks": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "marks_text_detected": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "marks_confidence": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ocr_confidence": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "mapping_confidence": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "page_no": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "needs_review": {
+            "type": "boolean"
+          },
+          "review_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

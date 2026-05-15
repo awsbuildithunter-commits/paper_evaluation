@@ -1,0 +1,68 @@
+{
+  "title": "NcertRetrievalResponse",
+  "type": "object",
+  "required": [
+    "question_no",
+    "kb_confidence",
+    "sources"
+  ],
+  "properties": {
+    "question_no": {
+      "type": "string"
+    },
+    "kb_confidence": {
+      "type": "number"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kb_chunk_id",
+          "page_id",
+          "class",
+          "subject",
+          "chapter",
+          "page_no",
+          "content",
+          "similarity_score"
+        ],
+        "properties": {
+          "kb_chunk_id": {
+            "type": "string"
+          },
+          "page_id": {
+            "type": "string"
+          },
+          "class": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "subject": {
+            "type": "string"
+          },
+          "book": {
+            "type": "string"
+          },
+          "chapter": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "page_no": {
+            "type": "integer"
+          },
+          "content": {
+            "type": "string"
+          },
+          "similarity_score": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "job_id": "JOB_001",
+  "pages": [
+    {
+      "page_no": 1,
+      "ocr_text": "Q1. Fill in the blank: Green plants make food using ____. [1 Mark]\\nAnswer: sunlight\\nQ2. What is photosynthesis? [3 Marks]\\nAnswer: Plants make food using sunlight.\\nQ3. True or False: Plants need sunlight to make food. [1 Mark]\\nAnswer: True",
+      "ocr_confidence": 0.89,
+      "image_url": "s3://dummy-bucket/JOB_001/page-1.png"
+    }
+  ]
+}

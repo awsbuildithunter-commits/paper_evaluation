@@ -1,0 +1,36 @@
+You are processing a student answer sheet.
+
+The uploaded paper contains:
+- printed questions
+- student handwritten or typed answers
+- question-wise maximum marks printed near the questions or section
+
+Extract every question, student answer, and maximum marks.
+
+Return only valid JSON.
+
+For each question, extract:
+- question_no
+- question_text
+- student_answer
+- question_type
+- max_marks
+- marks_text_detected
+- marks_confidence
+- ocr_confidence
+- mapping_confidence
+- page_no
+- needs_review
+- review_reason
+
+Do not evaluate answers.
+Do not assign awarded marks.
+Do not correct student answers.
+
+If marks are missing or unclear:
+- set max_marks as null
+- set needs_review as true
+- set review_reason as "Max marks missing or unclear"
+
+Supported question types:
+fill_blank, one_word, true_false, mcq, match_following, short_answer, long_answer, diagram, table, unknown

@@ -1,0 +1,18 @@
+{
+  "pipeline_statuses": [
+    "uploaded",
+    "ocr_processing",
+    "ocr_completed",
+    "qa_marks_extracting",
+    "qa_marks_extracted",
+    "marks_validating",
+    "marks_validated",
+    "ncert_retrieving",
+    "evaluation_in_progress",
+    "evaluation_completed",
+    "awarded_marks_validated",
+    "report_input_ready",
+    "needs_review",
+    "failed"
+  ]
+}

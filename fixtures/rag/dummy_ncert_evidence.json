@@ -1,0 +1,38 @@
+{
+  "photosynthesis": {
+    "question_no": "2",
+    "kb_confidence": 0.88,
+    "sources": [
+      {
+        "kb_chunk_id": "DUMMY_KB_001",
+        "page_id": "NCERT_C5_SCI_CH03_P42",
+        "class": 5,
+        "subject": "Science",
+        "book": "NCERT Science",
+        "chapter": "Plants",
+        "topic": "Photosynthesis",
+        "page_no": 42,
+        "content": "Green plants make food using sunlight, carbon dioxide, water and chlorophyll.",
+        "similarity_score": 0.91
+      }
+    ]
+  },
+  "plants need sunlight": {
+    "question_no": "3",
+    "kb_confidence": 0.86,
+    "sources": [
+      {
+        "kb_chunk_id": "DUMMY_KB_002",
+        "page_id": "NCERT_C5_SCI_CH03_P43",
+        "class": 5,
+        "subject": "Science",
+        "book": "NCERT Science",
+        "chapter": "Plants",
+        "topic": "Plant Food",
+        "page_no": 43,
+        "content": "Plants need sunlight to make food.",
+        "similarity_score": 0.89
+      }
+    ]
+  }
+}

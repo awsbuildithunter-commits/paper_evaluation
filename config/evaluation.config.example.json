@@ -1,0 +1,22 @@
+{
+  "use_dummy_rag": true,
+  "rag_api_url": "",
+  "ai_provider": "mock",
+  "ai_model": "replace-with-model-name",
+  "max_ai_retries": 2,
+  "confidence_thresholds": {
+    "ocr_needs_review_below": 0.6,
+    "mapping_needs_review_below": 0.7,
+    "marks_needs_review_below": 0.7,
+    "marks_flag_below": 0.85,
+    "kb_needs_review_below": 0.6,
+    "evaluation_needs_review_below": 0.7
+  },
+  "scoring_weights": {
+    "factual_correctness": 0.4,
+    "key_concept_coverage": 0.3,
+    "relevance": 0.15,
+    "completeness": 0.1,
+    "language_spelling_tolerance": 0.05
+  }
+}
