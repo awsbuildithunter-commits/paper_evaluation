@@ -8,21 +8,39 @@ import sys
 # Ensure src is on the path when running as a script
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from src.pipeline.orchestrator import run_pipeline_from_file
+from src.pipeline.orchestrator import run_pipeline_from_file, run_pipeline_from_scan
 from src.common.config import load_config, project_root
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="PES AI Evaluation Pipeline - run evaluation from extracted questions JSON"
+        description="PES AI Evaluation Pipeline - run evaluation from extracted questions JSON or a raw scan"
     )
     parser.add_argument(
         "fixture",
         nargs="?",
-        default=os.path.join(
-            project_root(), "fixtures", "extracted_questions", "sample_3_questions.json"
-        ),
+        default=None,
         help="Path to extracted questions JSON file (default: sample_3_questions.json)",
+    )
+    parser.add_argument(
+        "--scan",
+        default=None,
+        help="Path to a raw PDF or image answer sheet to OCR and evaluate",
+    )
+    parser.add_argument(
+        "--subject",
+        default=None,
+        help="Subject name (used with --scan)",
+    )
+    parser.add_argument(
+        "--class-level",
+        default=None,
+        help="Class level, e.g. '10' (used with --scan)",
+    )
+    parser.add_argument(
+        "--language",
+        default="English",
+        help="Answer language (used with --scan, default: English)",
     )
     parser.add_argument(
         "--config",
@@ -44,13 +62,34 @@ def main():
 
     config = load_config(args.config) if args.config else load_config()
 
-    print(f"Running evaluation pipeline on: {args.fixture}")
-    result = run_pipeline_from_file(
-        args.fixture,
-        config=config,
-        persist=not args.no_persist,
-        output_dir=args.output_dir,
-    )
+    if args.scan:
+        metadata = {}
+        if args.subject:
+            metadata["subject"] = args.subject
+        if args.class_level:
+            metadata["class"] = args.class_level
+        if args.language:
+            metadata["language"] = args.language
+
+        print(f"Running evaluation pipeline on scan: {args.scan}")
+        result = run_pipeline_from_scan(
+            args.scan,
+            metadata=metadata or None,
+            config=config,
+            persist=not args.no_persist,
+            output_dir=args.output_dir,
+        )
+    else:
+        fixture = args.fixture or os.path.join(
+            project_root(), "fixtures", "extracted_questions", "sample_3_questions.json"
+        )
+        print(f"Running evaluation pipeline on: {fixture}")
+        result = run_pipeline_from_file(
+            fixture,
+            config=config,
+            persist=not args.no_persist,
+            output_dir=args.output_dir,
+        )
 
     print("\n=== Evaluation Summary ===")
     summary = result.get("summary", {})

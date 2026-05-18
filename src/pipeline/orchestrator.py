@@ -4,6 +4,8 @@ import json
 import os
 
 from src.common.config import load_config
+from src.modules.ocr_worker.worker import run_ocr
+from src.modules.qa_marks_extraction.extractor import extract_from_ocr
 from src.modules.marks_validation.validator import validate_marks
 from src.modules.ncert_retrieval.retriever import create_retriever
 from src.modules.ai_evaluation.evaluator import evaluate_all
@@ -106,4 +108,55 @@ def run_pipeline_from_file(fixture_path, config=None, persist=True, output_dir=N
     """
     with open(fixture_path, "r") as f:
         extracted_data = json.load(f)
+    return run_pipeline(extracted_data, config, persist, output_dir)
+
+
+def run_pipeline_from_scan(file_path, metadata=None, job_id=None,
+                           config=None, persist=True, output_dir=None):
+    """Run the full pipeline starting from a raw PDF or image file.
+
+    Flow:
+        OCR scan
+        -> extract question-answer pairs
+        -> validate marks
+        -> retrieve NCERT evidence
+        -> evaluate answers
+        -> validate awarded marks
+        -> build report input
+        -> persist result
+
+    Args:
+        file_path: Path to a PDF or image answer sheet.
+        metadata: Optional dict with exam-level fields (exam_id, student_id,
+            class, subject, language) to attach to the extracted data.
+            These override any values the OCR/extraction steps produce.
+        job_id: Optional job ID.  Auto-generated when omitted.
+        config: Optional config dict.
+        persist: Whether to save result and intermediates to disk.
+        output_dir: Optional override for output directory.
+
+    Returns:
+        Final report-ready dict.
+    """
+    if config is None:
+        config = load_config()
+
+    # Step 0a: OCR
+    ocr_data = run_ocr(file_path, job_id=job_id, config=config)
+    effective_job_id = ocr_data["job_id"]
+
+    if persist:
+        save_intermediate(ocr_data, "ocr_output", effective_job_id, output_dir)
+
+    # Attach exam-level metadata so downstream extraction can propagate it.
+    if metadata:
+        ocr_data.update(metadata)
+
+    # Step 0b: Extract question-answer pairs from OCR output
+    extracted_data = extract_from_ocr(ocr_data, config=config)
+
+    if persist:
+        save_intermediate(extracted_data, "qa_extraction", effective_job_id, output_dir)
+
+    # Continue with the standard evaluation pipeline
     return run_pipeline(extracted_data, config, persist, output_dir)
