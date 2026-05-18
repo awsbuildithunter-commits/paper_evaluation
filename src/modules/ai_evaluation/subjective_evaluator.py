@@ -1,6 +1,14 @@
-"""Mock AI evaluation for subjective questions using NCERT evidence."""
+"""AI evaluation for subjective questions using NCERT evidence.
+
+Supports two modes:
+- Mock mode (default): key-point matching against NCERT evidence.
+- LLM mode: sends a rendered prompt to an AI provider for evaluation.
+"""
 
 import re
+
+from src.modules.ai_evaluation.providers import create_provider, parse_ai_response
+from src.modules.ai_evaluation.prompt_renderer import render_subjective_prompt
 
 SUBJECTIVE_TYPES = {"short_answer", "long_answer", "diagram", "table", "unknown"}
 
@@ -11,10 +19,10 @@ def is_subjective(question_type):
 
 
 def evaluate_subjective(question, evidence, config=None):
-    """Evaluate a subjective question using mock AI (key point comparison).
+    """Evaluate a subjective question.
 
-    In production, this would call an actual LLM with the subjective_evaluation_prompt.
-    For the first milestone, NCERT evidence is used for key-point matching.
+    Uses the configured AI provider when available. Falls back to key-point
+    matching against NCERT evidence when using the mock provider.
     """
     student_answer = (question.get("student_answer") or "").strip()
     max_marks = question.get("max_marks") or 0
@@ -22,6 +30,14 @@ def evaluate_subjective(question, evidence, config=None):
     if not student_answer:
         return _blank_result(max_marks)
 
+    # Try LLM provider if configured (non-mock)
+    provider = create_provider(config)
+    if provider.name != "mock":
+        return _evaluate_with_provider(
+            provider, question, evidence, config
+        )
+
+    # Mock mode: use key-point matching
     key_points = _extract_key_points(evidence)
 
     if not key_points:
@@ -67,6 +83,29 @@ def evaluate_subjective(question, evidence, config=None):
         "weak_topic": weak_topic,
         "evaluation_confidence": min(0.85, 0.5 + coverage * 0.4),
     }
+
+
+def _evaluate_with_provider(provider, question, evidence, config):
+    """Evaluate using an LLM provider with the subjective evaluation prompt."""
+    class_level = config.get("class", "") if config else ""
+    subject = config.get("subject", "") if config else ""
+    max_marks = question.get("max_marks") or 0
+
+    try:
+        prompt = render_subjective_prompt(
+            question, evidence, class_level, subject
+        )
+        result = provider.evaluate(prompt, config)
+
+        # Ensure awarded_marks doesn't exceed max_marks
+        if result.get("awarded_marks", 0) > max_marks:
+            result["awarded_marks"] = max_marks
+
+        return result
+
+    except Exception:
+        # Fallback to key-point matching on provider failure
+        return evaluate_subjective(question, evidence, config={"ai_provider": "mock"})
 
 
 def _extract_key_points(evidence):
