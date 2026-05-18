@@ -4,6 +4,10 @@
   "ai_provider": "mock",
   "ai_model": "replace-with-model-name",
   "max_ai_retries": 2,
+  "ocr_provider": "mock",
+  "ocr_api_url": "",
+  "ocr_api_key_env": "OCR_API_KEY",
+  "ocr_timeout": 120,
   "confidence_thresholds": {
     "ocr_needs_review_below": 0.6,
     "mapping_needs_review_below": 0.7,
